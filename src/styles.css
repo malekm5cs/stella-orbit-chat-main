@@ -1,0 +1,1105 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-hairline: var(--hairline);
+  --color-orb: var(--orb-c);
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.96 0.003 250);
+  --card: oklch(0 0 0);
+  --card-foreground: oklch(0.96 0.003 250);
+  --popover: oklch(0.13 0 0);
+  --popover-foreground: oklch(0.96 0.003 250);
+  --primary: oklch(0.96 0.003 250);
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(0.96 0.003 250);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.74 0.005 250);
+  --accent: oklch(0.2 0 0);
+  --accent-foreground: oklch(0.96 0.003 250);
+  --destructive: oklch(0.62 0.21 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 22%);
+  --ring: oklch(0.85 0.01 250);
+  --hairline: oklch(1 0 0 / 14%);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(0.96 0.003 250);
+  --sidebar-primary: oklch(0.96 0.003 250);
+  --sidebar-primary-foreground: oklch(0.12 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: oklch(0.96 0.003 250);
+  --sidebar-border: oklch(1 0 0 / 14%);
+  --sidebar-ring: oklch(0.85 0.01 250);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Stella */
+
+/* The live orb color. Registered so it can transition between states. */
+@property --orb-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e9edf3;
+}
+
+.stella-root {
+  transition: --orb-c 900ms ease;
+  --orb-size: min(40vw, 42dvh);
+}
+
+@media (min-width: 768px) {
+  .stella-root {
+    --orb-size: clamp(200px, min(30vw, 48dvh), 420px);
+  }
+}
+
+.stella-vignette {
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 45%,
+    color-mix(in oklab, var(--orb-c) 9%, transparent),
+    transparent 70%
+  );
+}
+
+.orb {
+  position: relative;
+  display: block;
+  /* the artwork has a margin around the orb, so it is drawn a little larger */
+  width: calc(var(--orb-size) * var(--orb-mult, 1) * 1.32);
+  aspect-ratio: 579 / 530;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  opacity: var(--o-opacity, 1);
+  transition: width 500ms ease;
+}
+
+.orb:focus-visible {
+  outline: 1px solid color-mix(in oklab, var(--orb-c) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.orb-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--orb-c) 60%, transparent),
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: var(--o-glow, 0.2);
+  transform: scale(var(--o-glow-scale, 1));
+  pointer-events: none;
+}
+
+.orb-ripples {
+  position: absolute;
+  inset: 12%;
+  opacity: var(--o-ripple, 0);
+  pointer-events: none;
+}
+
+.orb-ripples > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--orb-c) 70%, transparent);
+  opacity: 0;
+  animation: orb-ripple var(--o-ripple-dur, 2.8s) cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+.orb-ripples > span:nth-child(2) {
+  animation-delay: calc(var(--o-ripple-dur, 2.8s) / -3);
+}
+
+.orb-ripples > span:nth-child(3) {
+  animation-delay: calc(var(--o-ripple-dur, 2.8s) / -1.5);
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.orb-body {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  /* black in the artwork lets the background and glow show through */
+  mix-blend-mode: screen;
+  transform: translate(var(--o-tx, 0%), var(--o-ty, 0%)) rotate(var(--o-rot, 0deg))
+    skewX(var(--o-skew, 0deg)) scale(var(--o-sx, 1), var(--o-sy, 1));
+  filter: brightness(var(--o-bright, 1));
+  mask-image: radial-gradient(ellipse closest-side, black 84%, transparent 96%);
+  will-change: transform, filter;
+  pointer-events: none;
+}
+
+.orb-body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.5) contrast(1.08);
+}
+
+/* Tints the greyscale artwork with the chosen color while keeping its detail. */
+.orb-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 36% 30%,
+    color-mix(in oklab, var(--orb-c) 72%, white),
+    var(--orb-c) 68%
+  );
+  mix-blend-mode: multiply;
+}
+
+.orb-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    white 60deg,
+    transparent 130deg,
+    transparent 200deg,
+    white 250deg,
+    transparent 320deg
+  );
+  mix-blend-mode: overlay;
+  opacity: var(--o-shimmer, 0);
+  animation: orb-spin 5s linear infinite;
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.stella-logo-breathe {
+  animation: stella-logo-breathe 5s ease-in-out infinite;
+}
+
+@keyframes stella-logo-breathe {
+  0%,
+  100% {
+    transform: scale(0.96) rotate(-2deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.stella-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(4px);
+  animation: stella-word-in 700ms ease forwards;
+}
+
+@keyframes stella-word-in {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Three interaction modes share one presence. Moving the orb is a layout
+   transition; its living surface remains owned by Orb's single animation loop. */
+.stella-stage {
+  transition:
+    opacity 700ms ease,
+    translate 700ms ease,
+    scale 700ms ease;
+}
+
+.stella-orb-zone {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  transition:
+    left 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    top 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stella-stage[data-mode="chat"] {
+  --orb-size: clamp(90px, min(20vw, 40dvh), 280px);
+}
+
+.stella-stage[data-mode="chat"] .stella-orb-zone {
+  left: 80%;
+  top: 50%;
+}
+
+.stella-mode-switcher {
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 40px -24px color-mix(in oklab, var(--orb-c) 55%, transparent);
+}
+
+.stella-mode-option {
+  transition:
+    color 300ms ease,
+    background-color 350ms ease,
+    border-color 350ms ease,
+    transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stella-mode-option:active {
+  transform: scale(0.94);
+}
+
+.stella-chat-panel {
+  position: absolute;
+  top: max(4.5rem, calc(env(safe-area-inset-top) + 4rem));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  display: flex;
+  width: min(56%, 820px);
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 28px;
+  background: color-mix(in oklab, var(--card) 76%, transparent);
+  box-shadow: 0 24px 80px -48px color-mix(in oklab, var(--orb-c) 38%, transparent);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-24px) scale(0.98);
+  transition:
+    opacity 450ms ease,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 700ms;
+}
+
+.stella-stage[data-mode="chat"] .stella-chat-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 100ms, 100ms, 0s;
+}
+
+.stella-chat-header {
+  background: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--orb-c) 5%, transparent),
+    transparent 65%
+  );
+}
+
+.stella-messages {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--orb-c) 30%, transparent) transparent;
+  scroll-behavior: smooth;
+  outline: none;
+}
+
+.stella-messages:focus-visible {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--orb-c) 45%, transparent);
+}
+
+.stella-chat-bubble {
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 36px -30px color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+.stella-chat-composer {
+  background: color-mix(in oklab, var(--background) 78%, transparent);
+}
+
+.stella-chat-message {
+  animation: stella-chat-message-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes stella-chat-message-in {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.stella-chat-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(5px);
+  animation: stella-chat-word-in 560ms ease forwards;
+}
+
+@keyframes stella-chat-word-in {
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.stella-thinking-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--orb-c);
+  animation: stella-thinking-dot 1.2s ease-in-out infinite;
+}
+
+.stella-thinking-dot:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.stella-thinking-dot:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+@keyframes stella-thinking-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.stella-live-display {
+  z-index: 20;
+  left: 50%;
+  pointer-events: none;
+}
+
+.stella-live-display[data-mode="text-to-voice"] {
+  top: 100%;
+  margin-top: 0.75rem;
+  max-height: min(16dvh, 14rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+  scrollbar-width: thin;
+  transform: translateX(-50%);
+}
+
+.stella-live-display[data-mode="voice"] {
+  top: 50%;
+  width: min(78vw, 520px);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid color-mix(in oklab, var(--orb-c) 18%, transparent);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--background) 70%, transparent);
+  backdrop-filter: blur(14px);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 18px 70px -32px color-mix(in oklab, var(--orb-c) 60%, transparent);
+}
+
+@media (max-width: 768px) {
+  .stella-history-label {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .stella-brand,
+  .stella-mode-label {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) {
+  .stella-orb-zone {
+    top: 46%;
+  }
+
+  .stella-stage[data-mode="text-to-voice"] .stella-orb-zone {
+    top: 34%;
+  }
+
+  .stella-live-display[data-mode="text-to-voice"] {
+    max-height: min(14dvh, 6rem);
+  }
+
+  .stella-chat-panel {
+    top: 4rem;
+    bottom: 0.625rem;
+    border-radius: 22px;
+  }
+
+  .stella-chat-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .stella-chat-header p {
+    display: none;
+  }
+
+  .stella-messages {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.stella-range {
+  width: 100%;
+  height: 1.5rem;
+  accent-color: var(--orb-c);
+  cursor: pointer;
+  background: transparent;
+}
+
+.stella-range:focus-visible,
+.stella-field:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------- interface motion */
+
+.stella-twinkle {
+  animation: stella-twinkle 7s ease-in-out infinite;
+}
+
+@keyframes stella-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-6px);
+  }
+}
+
+.stella-enter-up {
+  animation: stella-enter-up 1100ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+@keyframes stella-enter-up {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(36px) scale(0.94);
+  }
+}
+
+.stella-bar {
+  transition:
+    border-color 400ms ease,
+    box-shadow 600ms ease,
+    transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stella-bar:focus-within {
+  transform: scale(1.015);
+  animation: stella-bar-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes stella-bar-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px -6px color-mix(in oklab, var(--orb-c) 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 34px -4px color-mix(in oklab, var(--orb-c) 70%, transparent);
+  }
+}
+
+.stella-press {
+  transition:
+    scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+.stella-press:not(:disabled):hover {
+  scale: 1.08;
+}
+
+.stella-press:not(:disabled):active {
+  scale: 0.9;
+}
+
+.stella-pulse {
+  animation: stella-pulse 1.6s ease-out infinite;
+}
+
+@keyframes stella-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--orb-c) 65%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+.stella-gear svg {
+  transition: rotate 900ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stella-gear:hover svg {
+  rotate: 120deg;
+}
+
+.stella-gear[data-open="true"] svg {
+  rotate: 360deg;
+}
+
+/* Account, history, and polished settings surfaces. */
+.stella-auth {
+  background:
+    radial-gradient(
+      ellipse 65% 55% at 15% 75%,
+      color-mix(in oklab, var(--foreground) 5%, transparent),
+      transparent
+    ),
+    var(--background);
+}
+
+.stella-auth-card {
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  box-shadow: 0 32px 100px -48px color-mix(in oklab, var(--foreground) 24%, transparent);
+  backdrop-filter: blur(24px);
+}
+
+.stella-auth-orb {
+  mix-blend-mode: screen;
+  filter: grayscale(1) brightness(1.25);
+  mask-image: radial-gradient(ellipse closest-side, black 72%, transparent 98%);
+}
+
+.stella-history-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.stella-history-row {
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.stella-settings-header {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--orb-c) 9%, transparent),
+    transparent 72%
+  );
+}
+
+.stella-settings-icon {
+  border: 1px solid color-mix(in oklab, var(--orb-c) 20%, transparent);
+  background: color-mix(in oklab, var(--orb-c) 10%, transparent);
+  color: var(--foreground);
+}
+
+.stella-settings-section {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--secondary) 18%, transparent);
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease;
+}
+
+.stella-settings-section:has([data-state="open"]) {
+  border-color: color-mix(in oklab, var(--orb-c) 22%, transparent);
+  background: color-mix(in oklab, var(--secondary) 28%, transparent);
+}
+
+.stella-message-response {
+  color: inherit;
+}
+
+/* Settings panel: sweeps in out of a blur, with a drifting glow behind it. */
+.stella-panel[data-state="open"] {
+  animation: stella-panel-in 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stella-panel[data-state="closed"] {
+  animation: stella-panel-out 380ms cubic-bezier(0.7, 0, 0.84, 0) both;
+}
+
+@keyframes stella-panel-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateX(60%) scale(0.96);
+  }
+}
+
+@keyframes stella-panel-out {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateX(60%) scale(0.96);
+  }
+}
+
+.stella-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -140px;
+  right: -160px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--orb-c) 26%, transparent),
+    transparent
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  animation: stella-aurora 12s ease-in-out infinite alternate;
+}
+
+@keyframes stella-aurora {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-150px, 90px) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-40px, 220px) scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+.stella-rise {
+  animation: stella-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 160ms);
+}
+
+@keyframes stella-rise {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate(40px, 14px);
+  }
+}
+
+.stella-stagger > * {
+  animation: stella-stagger 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stella-stagger > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.stella-stagger > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.stella-stagger > :nth-child(4) {
+  animation-delay: 210ms;
+}
+.stella-stagger > :nth-child(5) {
+  animation-delay: 280ms;
+}
+.stella-stagger > :nth-child(6) {
+  animation-delay: 350ms;
+}
+.stella-stagger > :nth-child(7) {
+  animation-delay: 420ms;
+}
+.stella-stagger > :nth-child(n + 8) {
+  animation-delay: 490ms;
+}
+
+@keyframes stella-stagger {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+.stella-trigger {
+  transition:
+    transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    letter-spacing 500ms ease,
+    text-shadow 500ms ease,
+    color 300ms ease;
+}
+
+.stella-trigger:hover {
+  transform: translateX(6px);
+}
+
+.stella-trigger[data-state="open"] {
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 18px color-mix(in oklab, var(--orb-c) 80%, transparent);
+}
+
+.stella-trigger > svg {
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stella-switch {
+  transition:
+    background-color 400ms ease,
+    box-shadow 500ms ease;
+}
+
+.stella-switch > span {
+  transition: transform 520ms cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+.stella-switch[data-state="checked"] {
+  box-shadow: 0 0 16px -2px color-mix(in oklab, var(--orb-c) 75%, transparent);
+}
+
+.stella-switch:active > span {
+  scale: 0.8;
+}
+
+.stella-swatch {
+  transition:
+    scale 450ms cubic-bezier(0.34, 1.7, 0.64, 1),
+    filter 400ms ease;
+}
+
+.stella-swatch:hover {
+  scale: 1.22;
+  filter: drop-shadow(0 0 10px var(--sw));
+}
+
+.stella-swatch:active {
+  scale: 0.9;
+}
+
+.stella-swatch[aria-checked="true"] {
+  animation: stella-swatch-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes stella-swatch-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px var(--sw));
+    scale: 1;
+  }
+  50% {
+    filter: drop-shadow(0 0 14px var(--sw));
+    scale: 1.12;
+  }
+}
+
+.stella-chip {
+  transition:
+    scale 420ms cubic-bezier(0.34, 1.7, 0.64, 1),
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease;
+}
+
+.stella-chip:hover {
+  scale: 1.06;
+}
+
+.stella-chip:active {
+  scale: 0.92;
+}
+
+.stella-chip[aria-checked="true"] {
+  animation: stella-pop 520ms cubic-bezier(0.34, 1.7, 0.64, 1);
+}
+
+@keyframes stella-pop {
+  0% {
+    scale: 0.85;
+  }
+  60% {
+    scale: 1.1;
+  }
+}
+
+/* Buttons lift and a band of light sweeps across them. */
+.stella-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 450ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+
+.stella-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    color-mix(in oklab, var(--orb-c) 35%, transparent) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.stella-btn:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -10px color-mix(in oklab, var(--orb-c) 70%, transparent);
+}
+
+.stella-btn:not(:disabled):hover::after {
+  transform: translateX(120%);
+  transition: transform 800ms ease;
+}
+
+.stella-btn:not(:disabled):active {
+  transform: translateY(0) scale(0.95);
+}
+
+.stella-range {
+  transition: scale 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stella-range:active {
+  scale: 1.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stella-twinkle,
+  .stella-enter-up,
+  .stella-bar:focus-within,
+  .stella-pulse,
+  .stella-panel::before,
+  .stella-rise,
+  .stella-stagger > *,
+  .stella-swatch[aria-checked="true"],
+  .stella-chip[aria-checked="true"] {
+    animation: none;
+  }
+
+  .stella-panel[data-state="open"],
+  .stella-panel[data-state="closed"] {
+    animation: stella-fade 200ms ease both;
+  }
+
+  .stella-panel[data-state="closed"] {
+    animation-direction: reverse;
+  }
+
+  .stella-stage,
+  .stella-orb-zone,
+  .stella-chat-panel,
+  .stella-mode-option,
+  .stella-bar,
+  .stella-press,
+  .stella-gear svg,
+  .stella-trigger,
+  .stella-switch > span,
+  .stella-swatch,
+  .stella-chip,
+  .stella-btn,
+  .stella-btn::after,
+  .stella-range {
+    transition: none;
+    transform: none;
+    scale: none;
+    rotate: none;
+  }
+}
+
+@keyframes stella-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-ripples,
+  .orb-shimmer {
+    display: none;
+  }
+
+  .stella-logo-breathe {
+    animation: none;
+  }
+
+  .stella-word {
+    filter: none;
+    transform: none;
+    animation-duration: 400ms;
+  }
+
+  .stella-chat-message,
+  .stella-chat-word,
+  .stella-thinking-dot {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .stella-messages {
+    scroll-behavior: auto;
+  }
+}
